@@ -48,6 +48,7 @@ public class AdminLayout extends AppLayout {
 
         RouterLink schedule = new RouterLink("Schedule", AdminScheduleView.class);
         RouterLink team = new RouterLink("Teams", AdminTeamView.class);
+        RouterLink stats = new RouterLink("Stats", AdminStatTracker.class);
 
 
         Button logout = new Button();
@@ -56,7 +57,7 @@ public class AdminLayout extends AppLayout {
             authenticationContext.logout();;
         });
 
-        list.add(home, schedule, team, logout);
+        list.add(home, schedule, team, stats, logout);
         addToDrawer(list);
 
 
