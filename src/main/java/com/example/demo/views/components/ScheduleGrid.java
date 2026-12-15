@@ -99,7 +99,7 @@ public class ScheduleGrid extends VerticalLayout {
 
 
     private void configureGrid(Grid<Game> grid){
-        grid.addColumn(game -> game.getGame_date()).setHeader("Date").setWidth("50px").setFlexGrow(0);
+        grid.addColumn(game -> game.getGame_date()).setSortable(true).setHeader("Date").setWidth("50px").setFlexGrow(0);
 
         grid.addColumn(game -> game.getGame_time().format(DateTimeFormatter.ofPattern("HH:mm"))).setHeader("Time").setAutoWidth(true).setFlexGrow(0);
 //        grid.addColumn(game -> game.getHome_id().getTeam_name()).setHeader("H");
