@@ -37,13 +37,13 @@ public interface GamesRepository extends JpaRepository<Game, Integer> {
 
     @Query(value = "select * from games where (age_id = 7 or age_id = 9 or age_id = 35 or age_id = 67) " +
             "AND games.game_date < CURRENT_DATE - INTERVAL '3 day' " +
-            "ORDER BY games.game_date, games.game_time", nativeQuery = true)
+            "ORDER BY games.game_date DESC, games.game_time DESC", nativeQuery = true)
     List<Game> getPastSrGames();
 
     //CHECK age id of "JR" Age group
     @Query(value = "select * from games where (age_id = 6 or age_id = 8 or age_id = 34 or age_id = 67) " +
             "AND games.game_date < CURRENT_DATE - INTERVAL '3 day' " +
-            "ORDER BY games.game_date, games.game_time", nativeQuery = true)
+            "ORDER BY games.game_date DESC, games.game_time DESC", nativeQuery = true)
     List<Game> getPastJrGames();
 
 
