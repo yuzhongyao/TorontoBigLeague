@@ -11,6 +11,8 @@ import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.router.Route;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 
 import java.time.Year;
 import java.util.Date;
@@ -81,10 +83,19 @@ public class Footer extends Div {
         //copyright
         Html copyright = new Html("<p><b>&copy; " + Year.now() + " TORONTO BIG LEAGUE</p></b>");
 
+        //ballertv banner
+        Anchor ballerTvLink = new Anchor("https://ballertv.com/organizations/toronto-big-league");
+        Image ballerTv = new Image();
+        ballerTv.setWidthFull();
+        ballerTv.setClassName("ballertv");
+        ballerTv.setSrc("https://dpaacptq7x5t0.cloudfront.net/banner.png");
+        ballerTvLink.add(ballerTv);
+
         logoContainer.add(logoImage);
         contentContainer.add(logoContainer);
         contentContainer.add(socialContainer);
         contentContainer.add(copyright);
+        add(ballerTvLink);
         add(contentContainer);
 
         this.addClassName("footer-container");
