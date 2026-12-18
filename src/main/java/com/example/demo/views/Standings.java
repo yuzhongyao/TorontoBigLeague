@@ -1,6 +1,7 @@
 package com.example.demo.views;
 
 import com.example.demo.services.*;
+import com.example.demo.views.components.Footer;
 import com.example.demo.views.components.TeamStandingsGrid;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.PageTitle;
@@ -34,9 +35,14 @@ public class Standings extends VerticalLayout {
 
         this.setAlignSelf(Alignment.CENTER);
         this.setAlignItems(Alignment.CENTER);
+        this.setPadding(false);
 
         add(new TeamStandingsGrid( authenticationContext,  teamsService,  agesService,  gamesService
                 ,  seasonsService,  sessionsService,  locationsService));
+
+        Footer footer = new Footer();
+        footer.setWidthFull();
+        add(footer);
 
     }
 

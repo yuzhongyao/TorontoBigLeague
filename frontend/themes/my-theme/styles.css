@@ -269,7 +269,7 @@ a{
 .footer-container{
     margin-top:20px !important;
     background-color: #DD232B;
-    padding-top:20px;
+    padding-top:0px;
     padding-bottom:30px !important;
 }
 
